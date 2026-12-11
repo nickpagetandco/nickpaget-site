@@ -378,6 +378,8 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
 .book-top .ccsub{margin:16px 0 0}
 .book-top .motion-btn{z-index:2}
 @media (max-width:767px){.book-top{height:calc(440px + var(--header))}.book-top .wrap{padding-bottom:48px!important}}
+/* Phones and tablets (Dec 11 fix): the full-screen noise blend layer and the blurred fixed backdrop sit over a playing video, which stalls scrolling on iPhone. Drop them on touch screens and small screens. */
+@media (max-width:1024px),(hover:none){body[data-view=book]::after{display:none}body[data-view=book] .book-amb{display:none}.book-top::after{display:none}}
 </style>
 <script>
   (function(){var p=new URLSearchParams(location.search).get('me');try{if(p==='off'){localStorage.removeItem('plausible_ignore')}else if(p!==null){localStorage.setItem('plausible_ignore','true')}}catch(e){}})();
@@ -879,6 +881,9 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
     return h;
   }
   var bookView = document.getElementById('book-view');
+  // Reel source: lighter file on small screens (set before the first route() call)
+  var lite = (window.innerWidth || 1200) <= 1024 || (window.matchMedia && matchMedia('(hover: none)').matches);
+  var REEL = (window.innerWidth || 1200) < 900 ? 'assets/hero-loop-m.mp4' : 'assets/hero-loop.mp4';
   var view = document.getElementById('case-view');
   var homeAnchors = { top:1, work:1, ways:1, offer:1, contact:1, main:1 };
 
@@ -896,7 +901,7 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
     var id = (location.hash || '').slice(1);
     if (id === 'book') {
       document.body.setAttribute('data-view', 'book');
-      if (!bookView.innerHTML) { bookView.innerHTML = renderBook(); wireReel(bookView.querySelector('.bgv')); wireAmb(); wireBookMotion(); } else kickAll();
+      if (!bookView.innerHTML) { bookView.innerHTML = renderBook(); wireReel(bookView.querySelector('.bgv')); if (!lite) wireAmb(); wireBookMotion(); } kickAll();
       document.title = 'Work — Nick Paget';
       window.scrollTo(0, 0);
       var bh = bookView.querySelector('h1'); if (bh){ bh.setAttribute('tabindex','-1'); bh.focus({preventScroll:true}); }
@@ -926,11 +931,10 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
   route();
 
 
-  // Reel source: lighter file on small screens
-  var REEL = (window.innerWidth || 1200) < 900 ? 'assets/hero-loop-m.mp4' : 'assets/hero-loop.mp4';
+  // Reel: load the right file, play only when visible
   function wireReel(v){ if (!v) return; var s = v.querySelector('source'); if (s && s.getAttribute('src') !== REEL){ s.setAttribute('src', REEL); v.load(); } kick(v); }
-  function kick(v){ if (!v || v.dataset.userPaused) return; v.muted = true; v.setAttribute('muted',''); var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
-  function kickAll(){ document.querySelectorAll('.hero video, .book-top .bgv').forEach(function(v){ if (v.offsetParent !== null) kick(v); }); }
+  function kick(v){ if (!v || v.dataset.userPaused || v.offsetParent === null) return; v.muted = true; v.setAttribute('muted',''); var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  function kickAll(){ document.querySelectorAll('.hero video, .book-top .bgv').forEach(function(v){ if (v.offsetParent !== null) kick(v); else v.pause(); }); }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) kickAll(); });
   ['touchstart','pointerdown','scroll'].forEach(function(ev){ window.addEventListener(ev, kickAll, { passive:true, once:true }); });
   // Book ambient backdrop: blurred still of the work nearest mid-screen, cross-faded
