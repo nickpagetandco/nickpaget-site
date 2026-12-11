@@ -367,7 +367,18 @@ figcaption{font-size:14px;line-height:20px}
 
 /* Night gallery: CultureCraft page */
 body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:60}.book{background:transparent;color:var(--ivory);position:relative;z-index:1}.book-top{position:relative;overflow:hidden;isolation:isolate;background:transparent}.book-top .bgv,.book-top .bgs,.book-top::before,.book-top::after{-webkit-mask-image:linear-gradient(#000 55%,transparent 92%);mask-image:linear-gradient(#000 55%,transparent 92%)}.book-top .wrap{padding-bottom:72px!important}.book-top .bgv,.book-top .bgs{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.4);z-index:-1;pointer-events:none}.book-top .bgs{display:none}.book-top::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 55%,rgba(4,5,7,.35),rgba(4,5,7,.8));z-index:0;pointer-events:none}.book-top::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:0}.book-top .wrap{position:relative;z-index:1;text-align:center;padding-block:calc(var(--header) + 72px) 96px}.book-top h1.cc{font-size:clamp(60px,9vw,148px);line-height:.95;letter-spacing:-.02em}.book-top h1.cc .hl{font-style:italic;font-weight:500}.ccsub{margin:22px auto 0;max-width:46ch;color:#F4EFE5;font-size:clamp(16px,1.3vw,19px);line-height:1.5}.book .book-grid{gap:72px 40px;padding-block:24px 96px}.book .book-grid figure{gap:14px}.book .book-grid video,.book .book-grid .book-img{box-shadow:0 30px 60px rgba(0,0,0,.5);outline:1px solid rgba(244,239,229,.08)}.book .book-grid .label{color:rgba(244,239,229,.55)}.book .book-grid h2,.book .book-grid h2 a{color:#F4EFE5;font-size:28px;line-height:32px}.book .idx{font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(244,239,229,.5);letter-spacing:.04em}.book .missing{background:rgba(244,239,229,.12);color:rgba(244,239,229,.7)}
-.book-top .bgv,.book-top .bgs{max-width:none;max-height:none;left:-40px;top:-40px}.rabbit{padding-block:0 var(--l,96px);text-align:center}.rabbit .label{margin:0 0 16px}.rabbit-link{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.rabbit-title{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);font-style:italic;border-bottom:1px solid currentColor;padding-bottom:4px}.rabbit-link:hover .rabbit-title{color:#2d4670}.eps{padding-top:var(--m,48px)}.eps figure{margin:0}.eps video{display:block;width:100%;aspect-ratio:16/9;background:#000}.eps figcaption{margin-top:10px}.ways-cta{margin-top:48px;text-align:center}.statement-cta{display:flex;flex-wrap:wrap;gap:12px}.statement .btn-ghost{background:transparent;color:var(--ivory);border:1px solid rgba(244,239,229,.7)}.statement .btn-ghost:hover{background:var(--ivory);color:var(--navy);border-color:var(--ivory)}</style>
+.book-top .bgv,.book-top .bgs{max-width:none;max-height:none;left:-40px;top:-40px}.rabbit{padding-block:0 var(--l,96px);text-align:center}.rabbit .label{margin:0 0 16px}.rabbit-link{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.rabbit-title{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);font-style:italic;border-bottom:1px solid currentColor;padding-bottom:4px}.rabbit-link:hover .rabbit-title{color:#2d4670}.eps{padding-top:var(--m,48px)}.eps figure{margin:0}.eps video{display:block;width:100%;aspect-ratio:16/9;background:#000}.eps figcaption{margin-top:10px}.ways-cta{margin-top:48px;text-align:center}.statement-cta{display:flex;flex-wrap:wrap;gap:12px}.statement .btn-ghost{background:transparent;color:var(--ivory);border:1px solid rgba(244,239,229,.7)}.statement .btn-ghost:hover{background:var(--ivory);color:var(--navy);border-color:var(--ivory)}
+/* Work page: reel first (Dec 2026) */
+.book-top{height:clamp(480px,min(56.25vw,82vh),940px);display:flex;align-items:flex-end}
+.book-top .bgv,.book-top .bgs{inset:0;width:100%;height:100%;filter:none;-webkit-mask-image:none;mask-image:none}
+.book-top::before{background:linear-gradient(to top,#07080a 0%,rgba(7,8,10,.72) 22%,rgba(7,8,10,.2) 48%,rgba(7,8,10,0) 62%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 160px);-webkit-mask-image:none;mask-image:none}
+.book-top::after{-webkit-mask-image:none;mask-image:none;opacity:.08}
+.book-top .wrap{width:100%;text-align:left;padding-block:0 64px!important}
+.book-top h1.cc{font-size:clamp(52px,7vw,120px)}
+.book-top .ccsub{margin:16px 0 0}
+.book-top .motion-btn{z-index:2}
+@media (max-width:767px){.book-top{height:calc(440px + var(--header))}.book-top .wrap{padding-bottom:48px!important}}
+</style>
 <script>
   (function(){var p=new URLSearchParams(location.search).get('me');try{if(p==='off'){localStorage.removeItem('plausible_ignore')}else if(p!==null){localStorage.setItem('plausible_ignore','true')}}catch(e){}})();
 </script>
@@ -853,7 +864,7 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
     { n:15, client:"Sleeping Dogs", title:"Undercover, the Rules Are Different" }
   ];
   function renderBook(){
-    var h = '<section class="book-top on-navy"><video class="bgv" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" poster="assets/statement-still.jpg"><source data-reel type="video/mp4"></video><img class="bgs" src="assets/statement-still.jpg" alt="" aria-hidden="true"><div class="wrap"><h1 class="cc">CultureCraft</h1><p class="ccsub">I create campaigns and activations that collide with culture for ambitious brands and global icons.</p></div></section><div class="wrap"><div class="book-grid">';
+    var h = '<section class="book-top on-navy"><video class="bgv" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" poster="assets/statement-still.jpg"><source data-reel type="video/mp4"></video><img class="bgs" src="assets/statement-still.jpg" alt="" aria-hidden="true"><button class="motion-btn" type="button" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><div class="wrap"><h1 class="cc">CultureCraft</h1><p class="ccsub">I create campaigns and activations that collide with culture for ambitious brands and global icons.</p></div></section><div class="wrap"><div class="book-grid">';
     BOOK.forEach(function(w, i){
       var nn = (w.n < 10 ? '0' : '') + w.n, vid = w.vid || ('w' + nn), bg = 'assets/amb/' + (w.bg || vid) + '.jpg';
       var idx = '<span class="idx">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>';
@@ -871,11 +882,21 @@ body[data-view=book]{background:#07080a}body[data-view=book]::after{content:'';p
   var view = document.getElementById('case-view');
   var homeAnchors = { top:1, work:1, ways:1, offer:1, contact:1, main:1 };
 
+  function wireBookMotion(){
+    var v = bookView.querySelector('.bgv'), b = bookView.querySelector('.motion-btn');
+    if (!v || !b) return;
+    b.addEventListener('click', function(){
+      var play = v.paused;
+      if (play) { delete v.dataset.userPaused; var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else { v.dataset.userPaused = '1'; v.pause(); }
+      b.setAttribute('data-paused', play ? 'false' : 'true');
+      b.setAttribute('aria-label', play ? 'Pause video' : 'Play video');
+    });
+  }
   function route(){
     var id = (location.hash || '').slice(1);
     if (id === 'book') {
       document.body.setAttribute('data-view', 'book');
-      if (!bookView.innerHTML) { bookView.innerHTML = renderBook(); wireReel(bookView.querySelector('.bgv')); wireAmb(); } else kickAll();
+      if (!bookView.innerHTML) { bookView.innerHTML = renderBook(); wireReel(bookView.querySelector('.bgv')); wireAmb(); wireBookMotion(); } else kickAll();
       document.title = 'Work — Nick Paget';
       window.scrollTo(0, 0);
       var bh = bookView.querySelector('h1'); if (bh){ bh.setAttribute('tabindex','-1'); bh.focus({preventScroll:true}); }
